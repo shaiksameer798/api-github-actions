@@ -1,10 +1,10 @@
 
 
-import { Booking } from './models';
+import { Booking } from '../dto/models.ts';
 
-import { PatchBooking } from './Patch';
+import { PatchBooking } from '../dto/Patch.ts';
 
-import BaseAPIReq from './BaseAPIReq';
+import BaseAPIReq from '../api/BaseAPIReq.ts';
 export default class BookingAPI extends BaseAPIReq
 {
    

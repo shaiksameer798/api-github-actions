@@ -1,6 +1,10 @@
 import { test as base } from "@playwright/test";
-import BookingAPI from "./BookingAPI";
-import TokenManager from "./TokenManager";
+
+
+
+import BookingAPI from '../api/BookingAPI.ts';
+
+import TokenManager from "../ auth/TokenManager.ts";
 
 type BookingAPIFixture = {
   bookingAPI: BookingAPI;

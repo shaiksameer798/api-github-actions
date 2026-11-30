@@ -3,7 +3,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
-import BaseAPIReq from './BaseAPIReq';
+import BaseAPIReq from '../api/BaseAPIReq.ts';
 export default class TokenManager extends BaseAPIReq
 
 {

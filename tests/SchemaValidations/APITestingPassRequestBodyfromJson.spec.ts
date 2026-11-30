@@ -1,10 +1,12 @@
 import { test, expect ,request} from '@playwright/test';
 
+import { ResponseValidator } from '../validators/ResponseValidator';
 
-import APIJson from './apidata.json';
+
+
+import APIJson from '../data/apidata.json';
+
 test("Post request test", async ({ request }) => {
-    
-
     const curl=await request.post('/booking', {
 
 
@@ -12,10 +14,10 @@ test("Post request test", async ({ request }) => {
 
         
     });
-    expect(curl.status()).toBe(200);
+    ResponseValidator.validateStatus(curl, 200);
     expect(await curl.json()).toBeTruthy();
-    console.log(await curl.statusText());
-    console.log(await curl.status());
+
+    ResponseValidator.validateStatusText(curl, 'OK');
     console.log(await curl.json());
 
     expect(await curl.json()).toHaveProperty('bookingid');
@@ -38,8 +40,6 @@ test("Put request test", async ({ request }) => {
 
     const auth=await request.post('/auth',{
 
-
-
         data: {
             "username" : "admin",
             "password" : "password123"
@@ -51,7 +51,7 @@ test("Put request test", async ({ request }) => {
     const token=authBody.token;
 
     const created=await request.post('/booking', { data: APIJson.postcall });
-    expect(created.status()).toBe(200);
+    ResponseValidator.validateStatus(created, 200);
     const bookingId=(await created.json()).bookingid;
 
     const curl=await request.put(`/booking/${bookingId}`, {
@@ -69,7 +69,7 @@ test("Put request test", async ({ request }) => {
     });
     const rebody=await curl.json();
     console.log(rebody);
-    expect(curl.status()).toBe(200);
+    ResponseValidator.validateStatus(curl, 200);
     expect(rebody.firstname).toBe(APIJson.Putcall.firstname);
     expect(rebody.lastname).toBe(APIJson.Putcall.lastname);
     expect(rebody.totalprice).toBe(APIJson.Putcall.totalprice);

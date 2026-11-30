@@ -1,16 +1,20 @@
 import {request ,test,expect} from '@playwright/test';
 
 import Ajv from "ajv";
-
+import { SchemaValidator } from '../validators/SchemaValidator';
 
 test("Id Parameter Test", async ({ request }) => {
     const response = await request.get('/booking');
-    console.log(await response.json());
+   
 });
 
 test("GET Curl ",async({request})=>{
     
-    const req=await request.get('/booking/101');
+    const req=await request.get('/booking/10');
+
+
+     expect(req.ok()).toBeTruthy();
+  expect(req.status()).toBe(200);
     const reqbody=await req.json();
     console.log(reqbody);
 
@@ -37,9 +41,8 @@ test("GET Curl ",async({request})=>{
 test( "AJV Schema Validation",async({request})=>{
 
 
-const response = await request.get('/booking/69');
+const response = await request.get('/booking/10');
     const responseBody = await response.json();
-
 
     const schema={
   "type": "object",
@@ -88,15 +91,12 @@ const response = await request.get('/booking/69');
   console.log(responseBody);
 
   
-const ajv = new Ajv();
-const validatebody = ajv.compile(schema);
-const result = validatebody(responseBody);
 
 
-console.log(result);
-if (!result) {
-  console.log(validatebody.errors);
-}
+const resultFromValidator = SchemaValidator.validateSchema(responseBody, schema);
+
+
+console.log(`result: ${resultFromValidator}`);
   
-
+expect(resultFromValidator).toBeTruthy();
 });
