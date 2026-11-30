@@ -5,43 +5,25 @@ import { Booking } from '../dto/models.ts';
 import { PatchBooking } from '../dto/Patch.ts';
 
 import BaseAPIReq from '../api/BaseAPIReq.ts';
+import { test } from '../fixtures/fixtres';
+import { expect } from '@playwright/test';
+
+ import { RetryUtil } from '../utils/RetryUtil';
 export default class BookingAPI extends BaseAPIReq
 {
    
-     async createBooking(bookingId:number)
-     {
 
 
-     const body=await this.request.get('/booking/' + bookingId, {
 
-            
-
-
-                headers:{
-
-                     Accept: 'application/json',
-      'Content-Type': 'application/json'
-
-
-                
-            }
- } );
-
-  return body;
-     }
-
-
+ async getBooking(bookingId: number) {
+  return this.get(`/booking/${bookingId}`);
+}
 
 
      async createBookingWithBody(body: Booking)
      {
 
-         const curl=await this.request.post('/booking', {
-
-
-            data: body
-
-         });
+         const curl=await this.post('/booking', body);
 
 
      return curl;
@@ -52,42 +34,30 @@ export default class BookingAPI extends BaseAPIReq
      async updateBooking( body: Booking, bookingId:number, token:string)
      {
 
-
-        const curl=await this.request.put('/booking/'+ bookingId, {
-
-            data:body,
-            headers:{
-              
-                'Cookie': `token=${token}`
-
-            }
-
-
-
-
-        });
+        const curl=await this.put('/booking/'+ bookingId, body, token);
         return curl;
      }
 
-     async  patch(bookingId:number, body: PatchBooking, token:string)
+
+
+     async  patchbooking(bookingId:number, body: PatchBooking, token:string)
      {
 
-        const curl = await this.request.patch('/booking/' + bookingId, {
-
-
-        data: body,
-        headers: {
-            'Cookie': `token=${token}`
-        }
-
-        
-    });
-
-
-
+        const curl = await this.patch('/booking/' + bookingId, body, token);
      return curl;
      }
 
+
+      async deleteBooking(bookingId:number, token:string)
+      {
+         const curl = await this.delete('/booking/' + bookingId, token);
+         return curl;
+      
+
+
+
+
+      }
 
 
 }
